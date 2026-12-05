@@ -1,0 +1,37 @@
+Test progu LOH (.NET 10.0.9, 2026-12-05). Uruchomienie: dotnet run -c Release (z ustawionymi zmiennymi jak niżej)
+
+== domyślnie
+Server=False LOHThreshold(appctx)= env=
+  byte[     84,000] -> generacja 0 (SOH)
+  byte[     90,000] -> generacja 2 (LOH)
+  byte[  1,000,000] -> generacja 2 (LOH)
+  byte[  3,686,400] -> generacja 2 (LOH)
+  byte[  4,000,000] -> generacja 2 (LOH)
+  byte[  4,194,304] -> generacja 2 (LOH)
+  byte[  8,294,400] -> generacja 2 (LOH)
+  byte[ 16,000,000] -> generacja 2 (LOH)
+  byte[ 33,000,000] -> generacja 2 (LOH)
+
+== DOTNET_GCLOHThreshold=0x47868C00 (1,2 GB), Workstation
+Server=False LOHThreshold(appctx)= env=0x47868C00
+  byte[     84,000] -> generacja 0 (SOH)
+  byte[     90,000] -> generacja 0 (SOH)
+  byte[  1,000,000] -> generacja 0 (SOH)
+  byte[  3,686,400] -> generacja 0 (SOH)
+  byte[  4,000,000] -> generacja 0 (SOH)
+  byte[  4,194,304] -> generacja 2 (LOH)
+  byte[  8,294,400] -> generacja 2 (LOH)
+  byte[ 16,000,000] -> generacja 2 (LOH)
+  byte[ 33,000,000] -> generacja 2 (LOH)
+
+== DOTNET_gcServer=1, DOTNET_GCLOHThreshold=0x47868C00
+Server=True LOHThreshold(appctx)= env=0x47868C00
+  byte[     84,000] -> generacja 0 (SOH)
+  byte[     90,000] -> generacja 0 (SOH)
+  byte[  1,000,000] -> generacja 0 (SOH)
+  byte[  3,686,400] -> generacja 0 (SOH)
+  byte[  4,000,000] -> generacja 0 (SOH)
+  byte[  4,194,304] -> generacja 2 (LOH)
+  byte[  8,294,400] -> generacja 2 (LOH)
+  byte[ 16,000,000] -> generacja 2 (LOH)
+  byte[ 33,000,000] -> generacja 2 (LOH)

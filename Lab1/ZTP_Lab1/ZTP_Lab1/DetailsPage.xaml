@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ZTP_Lab1.DetailsPage"
+             Title="Szczegóły analizy">
+
+    <ContentPage.Resources>
+        <Style x:Key="Hint" TargetType="Label">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray300}}" />
+        </Style>
+        <Style x:Key="ChannelTitle" TargetType="Label">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="HorizontalTextAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="ChannelStats" TargetType="Label">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="HorizontalTextAlignment" Value="Center" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24,16" Spacing="14">
+            <Grid ColumnDefinitions="*,Auto">
+                <Label x:Name="InstanceLabel" FontSize="20" FontAttributes="Bold" VerticalOptions="Center" />
+                <Button Grid.Column="1" x:Name="CloseButton" AutomationId="CloseDetailsButton" Text="Zamknij" Clicked="OnCloseClicked" />
+            </Grid>
+            <Label x:Name="LeakInfoLabel" Style="{StaticResource Hint}" />
+
+            <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="16" RowSpacing="6">
+                <Label Text="Kanał R" Style="{StaticResource ChannelTitle}" TextColor="#E53935" />
+                <Label Grid.Column="1" Text="Kanał G" Style="{StaticResource ChannelTitle}" TextColor="#43A047" />
+                <Label Grid.Column="2" Text="Kanał B" Style="{StaticResource ChannelTitle}" TextColor="#1E88E5" />
+                <Image Grid.Row="1" x:Name="RedChannelImage" HeightRequest="260" Aspect="AspectFit" />
+                <Image Grid.Row="1" Grid.Column="1" x:Name="GreenChannelImage" HeightRequest="260" Aspect="AspectFit" />
+                <Image Grid.Row="1" Grid.Column="2" x:Name="BlueChannelImage" HeightRequest="260" Aspect="AspectFit" />
+                <Label Grid.Row="2" x:Name="RedStatsLabel" Style="{StaticResource ChannelStats}" />
+                <Label Grid.Row="2" Grid.Column="1" x:Name="GreenStatsLabel" Style="{StaticResource ChannelStats}" />
+                <Label Grid.Row="2" Grid.Column="2" x:Name="BlueStatsLabel" Style="{StaticResource ChannelStats}" />
+            </Grid>
+            <Label x:Name="BuffersLabel" Style="{StaticResource Hint}" />
+
+            <Label Text="Zawartość ProcessingHistory (ostatnie wpisy)" FontSize="16" FontAttributes="Bold" Margin="0,8,0,0" />
+            <Label x:Name="HistorySummaryLabel" Style="{StaticResource Hint}" />
+            <VerticalStackLayout x:Name="HistoryList" Spacing="2" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

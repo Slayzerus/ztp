@@ -1,0 +1,54 @@
+ZTP Lab1 – program pomiarowy (pamięć i czas: implementacja naiwna vs zoptymalizowana)
+  .NET 10.0.9, GC: Workstation, wątki: 10
+
+[1/5] Operacje na obrazie (mediana z powtórzeń, przed każdym pełne GC)
+  1280×720  zoptymalizowana  Grayscale            1.3 ms         3.5 MB  GC 0/0/0
+  1280×720  zoptymalizowana  Invert               1.3 ms         3.5 MB  GC 0/0/0
+  1280×720  zoptymalizowana  GaussianBlur        17.2 ms         7.5 MB  GC 0/0/0
+  1280×720  zoptymalizowana  DetectEdges         13.0 ms         4.5 MB  GC 0/0/0
+  1280×720  zoptymalizowana  Threshold            2.4 ms         3.5 MB  GC 0/0/0
+  1280×720  zoptymalizowana  Analyze              4.8 ms         1.2 MB  GC 0/0/0
+  1280×720  zoptymalizowana  Pipeline            11.5 ms        19.1 MB  GC 0.9/0.9/0.9
+  1280×720  naiwna           Grayscale          109.6 ms       100.9 MB  GC 9.3/6.3/2.3
+  1280×720  naiwna           Invert             101.0 ms       100.9 MB  GC 9/6/2
+  1280×720  naiwna           GaussianBlur      1494.8 ms      1234.8 MB  GC 121/26/2
+  1280×720  naiwna           DetectEdges        224.7 ms       190.8 MB  GC 16.7/7.7/1.7
+  1280×720  naiwna           Threshold          127.2 ms       112.1 MB  GC 9/6/2
+  1280×720  naiwna           Analyze            220.5 ms       203.0 MB  GC 15/7.3/2
+  1280×720  naiwna           Pipeline          1978.3 ms      1639.5 MB  GC 157/49.3/8
+  1920×1080  zoptymalizowana  Grayscale            2.5 ms         7.9 MB  GC 0/0/0
+  1920×1080  zoptymalizowana  Invert               2.8 ms         7.9 MB  GC 0/0/0
+  1920×1080  zoptymalizowana  GaussianBlur         6.4 ms        15.9 MB  GC 0/0/0
+  1920×1080  zoptymalizowana  DetectEdges          3.0 ms         9.9 MB  GC 0/0/0
+  1920×1080  zoptymalizowana  Threshold            5.8 ms         7.9 MB  GC 0/0/0
+  1920×1080  zoptymalizowana  Analyze              8.3 ms         2.2 MB  GC 0/0/0
+  1920×1080  zoptymalizowana  Pipeline            19.4 ms        41.7 MB  GC 0.5/0.5/0.5
+  1920×1080  naiwna           Grayscale          210.4 ms       221.9 MB  GC 17/12/2
+  1920×1080  naiwna           Invert             202.4 ms       221.9 MB  GC 17/12/2
+  1920×1080  naiwna           GaussianBlur      3291.0 ms      2769.4 MB  GC 271.3/55/2.3
+  1920×1080  naiwna           DetectEdges        456.6 ms       420.2 MB  GC 35.7/15.7/1.7
+  1920×1080  naiwna           Threshold          219.5 ms       246.6 MB  GC 17.7/11.7/1.7
+  1920×1080  naiwna           Analyze            411.9 ms       348.2 MB  GC 19.7/10.7/1.7
+  1920×1080  naiwna           Pipeline          4260.8 ms      3656.5 MB  GC 345/95/9
+
+[2/5] Oś czasu pamięci podczas testu obciążeniowego
+  zoptymalizowana  pipeline ×10, 1920×1080             200 ms  20 próbek  alokacje 373 MB  GC 7/7/7
+  naiwna           pipeline ×2, 1280×720              3942 ms  244 próbek  alokacje 3275 MB  GC 315/97/16
+
+[3/5] Wyciek #1 – statyczna historia wyników
+  Historia wyłączona               start     8.2 MB → po 8 iteracjach     8.2 MB (0 wpisów) → po wyczyszczeniu     8.2 MB
+  Historia włączona (wyciek #1)    start     8.2 MB → po 8 iteracjach   261.3 MB (32 wpisów) → po wyczyszczeniu     8.2 MB
+
+[4/5] Wyciek #2 – nieodpięte zdarzenie (model bez UI)
+  Z odpinaniem w OnDisappearing    żywe strony: 0, 0, 0, 0, 0; subskrybenci: 0; pamięć 0.3 → 0.3 MB (strona trzyma 9.0 MB); odświeżeń po zmianie obrazu: 0
+  Bez odpinania (wyciek #2)        żywe strony: 1, 2, 3, 4, 5; subskrybenci: 5; pamięć 0.3 → 45.3 MB (strona trzyma 9.0 MB); odświeżeń po zmianie obrazu: 5
+
+[5/5] Konfiguracje GC (procesy potomne)
+  Workstation                    zoptymalizowana  IsServerGC=False       110 ms  alokacje      169 MB  GC 7/7/7  pauzy     1.6 ms  szczyt WS     102 MB
+  Workstation                    naiwna           IsServerGC=False      2062 ms  alokacje     1640 MB  GC 158/51/9  pauzy   403.5 ms  szczyt WS     161 MB
+  Server                         zoptymalizowana  IsServerGC=True        130 ms  alokacje      179 MB  GC 12/12/12  pauzy     4.1 ms  szczyt WS      70 MB
+  Server                         naiwna           IsServerGC=True       1788 ms  alokacje     1640 MB  GC 35/16/11  pauzy   228.9 ms  szczyt WS     268 MB
+  Server + LOHThreshold 1,2 GB   zoptymalizowana  IsServerGC=True        128 ms  alokacje      147 MB  GC 4/1/1  pauzy     5.1 ms  szczyt WS      95 MB
+  Server + LOHThreshold 1,2 GB   naiwna           IsServerGC=True       1810 ms  alokacje     1640 MB  GC 31/17/9  pauzy   241.0 ms  szczyt WS     299 MB
+
+Zapisano wyniki: C:\Users\Radko\OneDrive - Uniwersytet Bielsko-Bialski\_magister\Zaawansowane techniki programowania\Lab1\wyniki\lab1-pomiary-run2.json

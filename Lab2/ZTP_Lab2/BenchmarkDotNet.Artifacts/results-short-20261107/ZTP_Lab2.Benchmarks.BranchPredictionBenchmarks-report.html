@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>ZTP_Lab2.Benchmarks.BranchPredictionBenchmarks-20261107-122815</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 11 (10.0.22631.6199/23H2/2023Update/SunValley3)
+11th Gen Intel Core i5-11400H 2.70GHz (Max: 2.69GHz), 1 CPU, 12 logical and 6 physical cores
+.NET SDK 10.0.401
+  [Host]   : .NET 10.0.12 (10.0.12, 10.0.1226.42308), X64 RyuJIT x86-64-v4
+  ShortRun : .NET 10.0.12 (10.0.12, 10.0.1226.42308), X64 RyuJIT x86-64-v4
+</code></pre>
+<pre><code>Job=ShortRun  IterationCount=3  LaunchCount=1  
+WarmupCount=3  
+</code></pre>
+
+<table>
+<thead><tr><th>Method    </th><th>Order</th><th>N</th><th>Mean </th><th>Error </th><th>StdDev</th><th>Ratio  </th><th>RatioSD</th><th>Allocated</th><th>Alloc Ratio</th>
+</tr>
+</thead><tbody><tr><td>Linq</td><td>Random</td><td>1000000</td><td>4,932.76 &mu;s</td><td>1,994.788 &mu;s</td><td>109.341 &mu;s</td><td>1.53x slower</td><td>0.03x</td><td>136 B</td><td>NA</td>
+</tr><tr><td>ScalarIf</td><td>Random</td><td>1000000</td><td>3,226.54 &mu;s</td><td>474.136 &mu;s</td><td>25.989 &mu;s</td><td>baseline</td><td></td><td>-</td><td>NA</td>
+</tr><tr><td>ScalarBranchless</td><td>Random</td><td>1000000</td><td>560.51 &mu;s</td><td>35.738 &mu;s</td><td>1.959 &mu;s</td><td>5.76x faster</td><td>0.04x</td><td>-</td><td>NA</td>
+</tr><tr><td>VectorT</td><td>Random</td><td>1000000</td><td>94.02 &mu;s</td><td>32.304 &mu;s</td><td>1.771 &mu;s</td><td>34.33x faster</td><td>0.61x</td><td>-</td><td>NA</td>
+</tr><tr><td>Avx2</td><td>Random</td><td>1000000</td><td>87.31 &mu;s</td><td>4.742 &mu;s</td><td>0.260 &mu;s</td><td>36.95x faster</td><td>0.27x</td><td>-</td><td>NA</td>
+</tr><tr><td>Linq</td><td>Sorted</td><td>1000000</td><td>1,017.75 &mu;s</td><td>361.983 &mu;s</td><td>19.842 &mu;s</td><td>3.48x slower</td><td>0.06x</td><td>136 B</td><td>NA</td>
+</tr><tr><td>ScalarIf</td><td>Sorted</td><td>1000000</td><td>292.74 &mu;s</td><td>11.508 &mu;s</td><td>0.631 &mu;s</td><td>baseline</td><td></td><td>-</td><td>NA</td>
+</tr><tr><td>ScalarBranchless</td><td>Sorted</td><td>1000000</td><td>566.43 &mu;s</td><td>45.791 &mu;s</td><td>2.510 &mu;s</td><td>1.93x slower</td><td>0.01x</td><td>-</td><td>NA</td>
+</tr><tr><td>VectorT</td><td>Sorted</td><td>1000000</td><td>88.36 &mu;s</td><td>1.806 &mu;s</td><td>0.099 &mu;s</td><td>3.31x faster</td><td>0.01x</td><td>-</td><td>NA</td>
+</tr><tr><td>Avx2</td><td>Sorted</td><td>1000000</td><td>86.99 &mu;s</td><td>10.786 &mu;s</td><td>0.591 &mu;s</td><td>3.37x faster</td><td>0.02x</td><td>-</td><td>NA</td>
+</tr></tbody></table>
+</body>
+</html>

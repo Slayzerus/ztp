@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Program pomiarowy do sprawozdania z Lab1. Korzysta z TYCH SAMYCH plików z algorytmami co aplikacja MAUI
+    (dołączone przez Link, bez kopiowania), ale działa w konsoli – bez UI, SkiaSharp i dotMemory.
+    Domyślnie Workstation GC; tryby Server / LOHThreshold ustawia sam program w procesach potomnych (zmienne DOTNET_*).
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>ZTP_Lab1.Pomiary</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\ZTP_Lab1\Imaging\PixelBuffer.cs" Link="Lab1\Imaging\PixelBuffer.cs" />
+    <Compile Include="..\ZTP_Lab1\Imaging\PixelMath.cs" Link="Lab1\Imaging\PixelMath.cs" />
+    <Compile Include="..\ZTP_Lab1\Imaging\HistogramMath.cs" Link="Lab1\Imaging\HistogramMath.cs" />
+    <Compile Include="..\ZTP_Lab1\Imaging\ImageStatistics.cs" Link="Lab1\Imaging\ImageStatistics.cs" />
+    <Compile Include="..\ZTP_Lab1\Imaging\IImageProcessor.cs" Link="Lab1\Imaging\IImageProcessor.cs" />
+    <Compile Include="..\ZTP_Lab1\Imaging\NaiveImageProcessor.cs" Link="Lab1\Imaging\NaiveImageProcessor.cs" />
+    <Compile Include="..\ZTP_Lab1\Imaging\OptimizedImageProcessor.cs" Link="Lab1\Imaging\OptimizedImageProcessor.cs" />
+    <Compile Include="..\ZTP_Lab1\Imaging\TestImageGenerator.cs" Link="Lab1\Imaging\TestImageGenerator.cs" />
+    <Compile Include="..\ZTP_Lab1\Services\ProcessingHistory.cs" Link="Lab1\Services\ProcessingHistory.cs" />
+    <Compile Include="..\ZTP_Lab1\Diagnostics\MemoryStats.cs" Link="Lab1\Diagnostics\MemoryStats.cs" />
+  </ItemGroup>
+
+</Project>

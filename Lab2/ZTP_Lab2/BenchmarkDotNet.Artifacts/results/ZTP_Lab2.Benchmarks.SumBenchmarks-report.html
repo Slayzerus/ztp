@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>ZTP_Lab2.Benchmarks.SumBenchmarks-20261121-142223</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 11 (10.0.22631.6199/23H2/2023Update/SunValley3)
+11th Gen Intel Core i5-11400H 2.70GHz (Max: 2.69GHz), 1 CPU, 12 logical and 6 physical cores
+.NET SDK 10.0.401
+  [Host]     : .NET 10.0.12 (10.0.12, 10.0.1226.42308), X64 RyuJIT x86-64-v4
+  DefaultJob : .NET 10.0.12 (10.0.12, 10.0.1226.42308), X64 RyuJIT x86-64-v4
+</code></pre>
+<pre><code></code></pre>
+
+<table>
+<thead><tr><th>Method   </th><th>N </th><th>Mean     </th><th>Error  </th><th>StdDev  </th><th>Median   </th><th>Ratio </th><th>RatioSD</th><th>Code Size</th><th>Allocated</th><th>Alloc Ratio</th>
+</tr>
+</thead><tbody><tr><td>Linq</td><td>1000</td><td>74.49 ns</td><td>1.441 ns</td><td>1.415 ns</td><td>74.22 ns</td><td>4.48x faster</td><td>0.10x</td><td>852 B</td><td>-</td><td>NA</td>
+</tr><tr><td>Scalar</td><td>1000</td><td>333.75 ns</td><td>5.087 ns</td><td>4.510 ns</td><td>333.78 ns</td><td>baseline</td><td></td><td>30 B</td><td>-</td><td>NA</td>
+</tr><tr><td>VectorT</td><td>1000</td><td>57.20 ns</td><td>0.678 ns</td><td>0.566 ns</td><td>57.00 ns</td><td>5.84x faster</td><td>0.09x</td><td>115 B</td><td>-</td><td>NA</td>
+</tr><tr><td>VectorTUnrolled</td><td>1000</td><td>39.90 ns</td><td>0.508 ns</td><td>0.475 ns</td><td>39.75 ns</td><td>8.37x faster</td><td>0.15x</td><td>203 B</td><td>-</td><td>NA</td>
+</tr><tr><td>Avx2</td><td>1000</td><td>57.45 ns</td><td>0.314 ns</td><td>0.245 ns</td><td>57.37 ns</td><td>5.81x faster</td><td>0.08x</td><td>115 B</td><td>-</td><td>NA</td>
+</tr><tr><td>Avx512</td><td>1000</td><td>36.52 ns</td><td>0.436 ns</td><td>0.387 ns</td><td>36.50 ns</td><td>9.14x faster</td><td>0.15x</td><td>168 B</td><td>-</td><td>NA</td>
+</tr><tr><td>Linq</td><td>100000</td><td>6,683.11 ns</td><td>32.880 ns</td><td>30.756 ns</td><td>6,669.48 ns</td><td>4.84x faster</td><td>0.03x</td><td>842 B</td><td>-</td><td>NA</td>
+</tr><tr><td>Scalar</td><td>100000</td><td>32,366.31 ns</td><td>141.193 ns</td><td>132.072 ns</td><td>32,334.49 ns</td><td>baseline</td><td></td><td>30 B</td><td>-</td><td>NA</td>
+</tr><tr><td>VectorT</td><td>100000</td><td>5,338.56 ns</td><td>25.606 ns</td><td>22.699 ns</td><td>5,335.48 ns</td><td>6.06x faster</td><td>0.03x</td><td>136 B</td><td>-</td><td>NA</td>
+</tr><tr><td>VectorTUnrolled</td><td>100000</td><td>3,533.82 ns</td><td>20.094 ns</td><td>16.779 ns</td><td>3,526.17 ns</td><td>9.16x faster</td><td>0.06x</td><td>239 B</td><td>-</td><td>NA</td>
+</tr><tr><td>Avx2</td><td>100000</td><td>5,331.65 ns</td><td>17.373 ns</td><td>16.251 ns</td><td>5,327.47 ns</td><td>6.07x faster</td><td>0.03x</td><td>136 B</td><td>-</td><td>NA</td>
+</tr><tr><td>Avx512</td><td>100000</td><td>4,887.17 ns</td><td>31.498 ns</td><td>27.922 ns</td><td>4,890.06 ns</td><td>6.62x faster</td><td>0.04x</td><td>160 B</td><td>-</td><td>NA</td>
+</tr><tr><td>Linq</td><td>10000000</td><td>2,388,142.76 ns</td><td>16,038.970 ns</td><td>15,002.862 ns</td><td>2,383,462.89 ns</td><td>1.70x faster</td><td>0.01x</td><td>835 B</td><td>-</td><td>NA</td>
+</tr><tr><td>Scalar</td><td>10000000</td><td>4,052,495.65 ns</td><td>28,670.347 ns</td><td>25,415.516 ns</td><td>4,049,973.44 ns</td><td>baseline</td><td></td><td>30 B</td><td>-</td><td>NA</td>
+</tr><tr><td>VectorT</td><td>10000000</td><td>1,827,162.68 ns</td><td>10,925.665 ns</td><td>9,685.318 ns</td><td>1,825,848.34 ns</td><td>2.22x faster</td><td>0.02x</td><td>136 B</td><td>-</td><td>NA</td>
+</tr><tr><td>VectorTUnrolled</td><td>10000000</td><td>1,822,694.13 ns</td><td>8,234.502 ns</td><td>6,876.182 ns</td><td>1,823,334.18 ns</td><td>2.22x faster</td><td>0.02x</td><td>232 B</td><td>-</td><td>NA</td>
+</tr><tr><td>Avx2</td><td>10000000</td><td>1,846,359.46 ns</td><td>17,087.126 ns</td><td>15,147.292 ns</td><td>1,840,814.65 ns</td><td>2.19x faster</td><td>0.02x</td><td>136 B</td><td>-</td><td>NA</td>
+</tr><tr><td>Avx512</td><td>10000000</td><td>2,499,008.31 ns</td><td>93,581.778 ns</td><td>274,459.174 ns</td><td>2,416,458.98 ns</td><td>1.64x faster</td><td>0.18x</td><td>168 B</td><td>-</td><td>NA</td>
+</tr></tbody></table>
+</body>
+</html>

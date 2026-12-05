@@ -1,0 +1,19 @@
+# Wyniki kompilacji i publikacji
+bin/
+obj/
+artifacts/
+dist/
+publish/
+TestResults/
+
+# Ustawienia IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Śmieci systemowe
+Thumbs.db
+desktop.ini
+.DS_Store

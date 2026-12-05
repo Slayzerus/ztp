@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>ZTP_Lab2.Benchmarks.MinMaxBenchmarks-20261107-123111</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 11 (10.0.22631.6199/23H2/2023Update/SunValley3)
+11th Gen Intel Core i5-11400H 2.70GHz (Max: 2.69GHz), 1 CPU, 12 logical and 6 physical cores
+.NET SDK 10.0.401
+  [Host]   : .NET 10.0.12 (10.0.12, 10.0.1226.42308), X64 RyuJIT x86-64-v4
+  ShortRun : .NET 10.0.12 (10.0.12, 10.0.1226.42308), X64 RyuJIT x86-64-v4
+</code></pre>
+<pre><code>Job=ShortRun  IterationCount=3  LaunchCount=1  
+WarmupCount=3  
+</code></pre>
+
+<table>
+<thead><tr><th>Method</th><th>N </th><th>Mean     </th><th>Error     </th><th>StdDev </th><th>Ratio  </th><th>RatioSD</th><th>Allocated</th><th>Alloc Ratio</th>
+</tr>
+</thead><tbody><tr><td>Linq</td><td>1000</td><td>95.37 ns</td><td>19.616 ns</td><td>1.075 ns</td><td>4.32x faster</td><td>0.08x</td><td>-</td><td>NA</td>
+</tr><tr><td>Scalar</td><td>1000</td><td>412.28 ns</td><td>140.887 ns</td><td>7.722 ns</td><td>baseline</td><td></td><td>-</td><td>NA</td>
+</tr><tr><td>VectorT</td><td>1000</td><td>68.10 ns</td><td>4.102 ns</td><td>0.225 ns</td><td>6.05x faster</td><td>0.10x</td><td>-</td><td>NA</td>
+</tr><tr><td>Avx2</td><td>1000</td><td>62.67 ns</td><td>3.457 ns</td><td>0.189 ns</td><td>6.58x faster</td><td>0.11x</td><td>-</td><td>NA</td>
+</tr><tr><td>Avx512</td><td>1000</td><td>35.01 ns</td><td>4.670 ns</td><td>0.256 ns</td><td>11.78x faster</td><td>0.20x</td><td>-</td><td>NA</td>
+</tr><tr><td>Linq</td><td>100000</td><td>8,769.33 ns</td><td>105.002 ns</td><td>5.756 ns</td><td>3.92x faster</td><td>0.07x</td><td>-</td><td>NA</td>
+</tr><tr><td>Scalar</td><td>100000</td><td>34,416.14 ns</td><td>13,000.709 ns</td><td>712.613 ns</td><td>baseline</td><td></td><td>-</td><td>NA</td>
+</tr><tr><td>VectorT</td><td>100000</td><td>5,583.92 ns</td><td>138.197 ns</td><td>7.575 ns</td><td>6.16x faster</td><td>0.11x</td><td>-</td><td>NA</td>
+</tr><tr><td>Avx2</td><td>100000</td><td>5,602.68 ns</td><td>55.713 ns</td><td>3.054 ns</td><td>6.14x faster</td><td>0.11x</td><td>-</td><td>NA</td>
+</tr><tr><td>Avx512</td><td>100000</td><td>4,386.00 ns</td><td>54.478 ns</td><td>2.986 ns</td><td>7.85x faster</td><td>0.14x</td><td>-</td><td>NA</td>
+</tr><tr><td>Linq</td><td>10000000</td><td>3,675,766.41 ns</td><td>1,416,207.513 ns</td><td>77,627.113 ns</td><td>1.15x faster</td><td>0.02x</td><td>-</td><td>NA</td>
+</tr><tr><td>Scalar</td><td>10000000</td><td>4,233,780.86 ns</td><td>156,260.834 ns</td><td>8,565.184 ns</td><td>baseline</td><td></td><td>-</td><td>NA</td>
+</tr><tr><td>VectorT</td><td>10000000</td><td>1,808,277.44 ns</td><td>520,796.336 ns</td><td>28,546.605 ns</td><td>2.34x faster</td><td>0.03x</td><td>-</td><td>NA</td>
+</tr><tr><td>Avx2</td><td>10000000</td><td>1,819,566.02 ns</td><td>126,626.854 ns</td><td>6,940.845 ns</td><td>2.33x faster</td><td>0.01x</td><td>-</td><td>NA</td>
+</tr><tr><td>Avx512</td><td>10000000</td><td>1,860,188.28 ns</td><td>389,941.698 ns</td><td>21,374.020 ns</td><td>2.28x faster</td><td>0.02x</td><td>-</td><td>NA</td>
+</tr></tbody></table>
+</body>
+</html>

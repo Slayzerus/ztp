@@ -1,0 +1,173 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ZTP_Lab1.MainPage"
+             Title="Przetwarzanie obrazu – laboratorium pamięci">
+
+    <ContentPage.Resources>
+        <Style x:Key="SectionHeader" TargetType="Label">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+            <Setter Property="Margin" Value="0,14,0,2" />
+        </Style>
+        <Style x:Key="Hint" TargetType="Label">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray300}}" />
+        </Style>
+        <Style x:Key="StatName" TargetType="Label">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Gray600}, Dark={StaticResource Gray300}}" />
+            <Setter Property="VerticalOptions" Value="Center" />
+        </Style>
+        <Style x:Key="StatValue" TargetType="Label">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="VerticalOptions" Value="Center" />
+        </Style>
+        <Style x:Key="OptionLabel" TargetType="Label">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="VerticalOptions" Value="Center" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid ColumnDefinitions="420,*">
+
+        <!-- Panel sterowania -->
+        <ScrollView BackgroundColor="{AppThemeBinding Light=#F4F2FB, Dark={StaticResource OffBlack}}">
+            <VerticalStackLayout Padding="20,4,20,24" Spacing="8">
+
+                <Label Text="1. Obraz źródłowy" Style="{StaticResource SectionHeader}" />
+                <Button x:Name="LoadFileButton" AutomationId="LoadFileButton"
+                        Text="Wczytaj zdjęcie z dysku…" Clicked="OnLoadFileClicked" />
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <Picker x:Name="TestImageSizePicker" AutomationId="TestImageSizePicker" Title="Rozmiar obrazu testowego" />
+                    <Button Grid.Column="1" x:Name="GenerateButton" AutomationId="GenerateButton"
+                            Text="Generuj" Clicked="OnGenerateClicked" VerticalOptions="End" />
+                </Grid>
+                <Label Text="Obraz testowy to fraktal Mandelbrota liczony od zera – nie trzeba żadnego pliku. Rozmiar w nawiasie to wielkość bufora pikseli (byte[] na LOH)."
+                       Style="{StaticResource Hint}" />
+
+                <Label Text="2. Implementacja algorytmów" Style="{StaticResource SectionHeader}" />
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <Label Text="Tryb naiwny (obiekt Pixel na każdy piksel, LINQ w pętlach)" Style="{StaticResource OptionLabel}" />
+                    <Switch Grid.Column="1" x:Name="NaiveSwitch" AutomationId="NaiveSwitch" Toggled="OnNaiveToggled" />
+                </Grid>
+                <Label x:Name="ImplementationHint" Style="{StaticResource Hint}" />
+
+                <Label Text="3. Przetwarzanie" Style="{StaticResource SectionHeader}" />
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="8" RowSpacing="8">
+                    <Button x:Name="GrayscaleButton" AutomationId="GrayscaleButton" Text="Skala szarości" Clicked="OnGrayscaleClicked" />
+                    <Button Grid.Column="1" x:Name="InvertButton" AutomationId="InvertButton" Text="Negatyw" Clicked="OnInvertClicked" />
+                    <Button Grid.Row="1" x:Name="BlurButton" AutomationId="BlurButton" Text="Rozmycie Gaussa" Clicked="OnBlurClicked" />
+                    <Button Grid.Row="1" Grid.Column="1" x:Name="EdgesButton" AutomationId="EdgesButton" Text="Krawędzie (Sobel)" Clicked="OnEdgesClicked" />
+                    <Button Grid.Row="2" x:Name="ThresholdButton" AutomationId="ThresholdButton" Text="Binaryzacja (Otsu)" Clicked="OnThresholdClicked" />
+                    <Button Grid.Row="2" Grid.Column="1" x:Name="ResetButton" AutomationId="ResetButton" Text="Przywróć oryginał" Clicked="OnResetClicked" />
+                </Grid>
+                <Grid ColumnDefinitions="Auto,*,32" ColumnSpacing="8">
+                    <Label Text="Promień rozmycia" Style="{StaticResource OptionLabel}" />
+                    <Slider Grid.Column="1" x:Name="BlurRadiusSlider" Minimum="1" Maximum="10" Value="2"
+                            ValueChanged="OnBlurRadiusChanged" VerticalOptions="Center" />
+                    <Label Grid.Column="2" x:Name="BlurRadiusLabel" Text="2" Style="{StaticResource StatValue}" HorizontalTextAlignment="End" />
+                </Grid>
+                <Button x:Name="PipelineButton" AutomationId="PipelineButton" Text="Pełny pipeline (4 kroki)" Clicked="OnPipelineClicked" />
+                <Label Text="Skala szarości → rozmycie Gaussa → krawędzie (Sobel) → binaryzacja Otsu." Style="{StaticResource Hint}" />
+                <Grid ColumnDefinitions="*,Auto,32" ColumnSpacing="8">
+                    <Button x:Name="StressTestButton" AutomationId="StressTestButton" Text="Test obciążeniowy: pipeline × N" Clicked="OnStressTestClicked" />
+                    <Stepper Grid.Column="1" x:Name="StressIterationsStepper" Minimum="1" Maximum="50" Increment="1" Value="5"
+                             ValueChanged="OnStressIterationsChanged" VerticalOptions="Center" />
+                    <Label Grid.Column="2" x:Name="StressIterationsLabel" Text="5" Style="{StaticResource StatValue}" HorizontalTextAlignment="End" />
+                </Grid>
+
+                <Label Text="4. Scenariusze wycieków pamięci" Style="{StaticResource SectionHeader}" />
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <Label Text="Wyciek #1: zapamiętuj każdy wynik w historii (statyczna lista bez limitu)" Style="{StaticResource OptionLabel}" />
+                    <Switch Grid.Column="1" x:Name="KeepHistorySwitch" AutomationId="KeepHistorySwitch" Toggled="OnKeepHistoryToggled" />
+                </Grid>
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <Label x:Name="HistoryLabel" Text="Historia: 0 obrazów" Style="{StaticResource StatValue}" />
+                    <Button Grid.Column="1" x:Name="ClearHistoryButton" AutomationId="ClearHistoryButton" Text="Wyczyść historię" Clicked="OnClearHistoryClicked" />
+                </Grid>
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <Label Text="Wyciek #2: okno szczegółów nie odpina się od zdarzenia ImageChanged" Style="{StaticResource OptionLabel}" />
+                    <Switch Grid.Column="1" x:Name="EventLeakSwitch" AutomationId="EventLeakSwitch" Toggled="OnEventLeakToggled" />
+                </Grid>
+                <Button x:Name="OpenDetailsButton" AutomationId="OpenDetailsButton" Text="Otwórz szczegóły analizy (kanały RGB)" Clicked="OnOpenDetailsClicked" />
+                <Label Text="Otwórz i zamknij okno szczegółów kilka razy, wymuś GC i sprawdź liczbę żywych instancji poniżej (albo w dotMemory: typ DetailsPage)."
+                       Style="{StaticResource Hint}" />
+
+                <Label Text="5. Pamięć procesu" Style="{StaticResource SectionHeader}" />
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="4">
+                    <Label Text="Sterta zarządzana" Style="{StaticResource StatName}" />
+                    <Label Grid.Column="1" x:Name="ManagedHeapLabel" Style="{StaticResource StatValue}" />
+                    <Label Grid.Row="1" Text="Large Object Heap (po ostatnim GC)" Style="{StaticResource StatName}" />
+                    <Label Grid.Row="1" Grid.Column="1" x:Name="LohLabel" Style="{StaticResource StatValue}" />
+                    <Label Grid.Row="2" Text="Pamięć procesu (working set)" Style="{StaticResource StatName}" />
+                    <Label Grid.Row="2" Grid.Column="1" x:Name="WorkingSetLabel" Style="{StaticResource StatValue}" />
+                    <Label Grid.Row="3" Text="Zaalokowano łącznie od startu" Style="{StaticResource StatName}" />
+                    <Label Grid.Row="3" Grid.Column="1" x:Name="TotalAllocatedLabel" Style="{StaticResource StatValue}" />
+                    <Label Grid.Row="4" Text="Liczba GC: gen0 / gen1 / gen2" Style="{StaticResource StatName}" />
+                    <Label Grid.Row="4" Grid.Column="1" x:Name="GcCountLabel" Style="{StaticResource StatValue}" />
+                    <Label Grid.Row="5" Text="Subskrybenci ImageWorkspace.ImageChanged" Style="{StaticResource StatName}" />
+                    <Label Grid.Row="5" Grid.Column="1" x:Name="SubscribersLabel" Style="{StaticResource StatValue}" />
+                    <Label Grid.Row="6" Text="Żywe instancje DetailsPage (wg WeakReference)" Style="{StaticResource StatName}" />
+                    <Label Grid.Row="6" Grid.Column="1" x:Name="DetailsInstancesLabel" AutomationId="DetailsInstancesLabel" Style="{StaticResource StatValue}" />
+                </Grid>
+                <Button x:Name="ForceGcButton" AutomationId="ForceGcButton" Text="Wymuś pełne GC (z kompaktacją LOH)" Clicked="OnForceGcClicked" />
+                <Button x:Name="SnapshotButton" AutomationId="SnapshotButton" Text="Zrób snapshot dotMemory" Clicked="OnSnapshotClicked" />
+                <Label x:Name="DotMemoryStatusLabel" Style="{StaticResource Hint}" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Podgląd i wyniki analizy -->
+        <Grid Grid.Column="1" Padding="24,16" RowDefinitions="Auto,Auto,Auto,*,150,Auto,Auto" RowSpacing="8">
+            <Label x:Name="ImageTitleLabel" Text="Brak obrazu" FontSize="20" FontAttributes="Bold" />
+            <Label Grid.Row="1" x:Name="StepsLabel" Style="{StaticResource Hint}" FontSize="13" LineBreakMode="TailTruncation" />
+            <Label Grid.Row="2" x:Name="ReportLabel" AutomationId="ReportLabel" FontSize="13" />
+
+            <Border Grid.Row="3" StrokeThickness="1" Stroke="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}"
+                    BackgroundColor="{AppThemeBinding Light=#FAFAFA, Dark={StaticResource Gray950}}" Padding="8">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8" />
+                </Border.StrokeShape>
+                <Grid>
+                    <Image x:Name="PreviewImage" Aspect="AspectFit" />
+                    <Label x:Name="PlaceholderLabel" Text="Wczytaj zdjęcie z dysku albo wygeneruj obraz testowy"
+                           Style="{StaticResource Hint}" FontSize="15" HorizontalOptions="Center" VerticalOptions="Center" />
+                    <ActivityIndicator x:Name="BusyIndicator" IsVisible="False" IsRunning="False"
+                                       WidthRequest="56" HeightRequest="56" HorizontalOptions="Center" VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <GraphicsView Grid.Row="4" x:Name="HistogramView" />
+
+            <Grid Grid.Row="5" ColumnDefinitions="Auto,*,Auto,*,Auto,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="4">
+                <Label Text="Średnia jasność" Style="{StaticResource StatName}" />
+                <Label Grid.Column="1" x:Name="MeanLabel" Style="{StaticResource StatValue}" />
+                <Label Grid.Column="2" Text="Odchylenie std." Style="{StaticResource StatName}" />
+                <Label Grid.Column="3" x:Name="StdDevLabel" Style="{StaticResource StatValue}" />
+                <Label Grid.Column="4" Text="Mediana" Style="{StaticResource StatName}" />
+                <Label Grid.Column="5" x:Name="MedianLabel" Style="{StaticResource StatValue}" />
+
+                <Label Grid.Row="1" Text="Min / max" Style="{StaticResource StatName}" />
+                <Label Grid.Row="1" Grid.Column="1" x:Name="MinMaxLabel" Style="{StaticResource StatValue}" />
+                <Label Grid.Row="1" Grid.Column="2" Text="Entropia" Style="{StaticResource StatName}" />
+                <Label Grid.Row="1" Grid.Column="3" x:Name="EntropyLabel" Style="{StaticResource StatValue}" />
+                <Label Grid.Row="1" Grid.Column="4" Text="Próg Otsu" Style="{StaticResource StatName}" />
+                <Label Grid.Row="1" Grid.Column="5" x:Name="OtsuLabel" Style="{StaticResource StatValue}" />
+
+                <Label Grid.Row="2" Text="Ostrość (wariancja Laplasjanu)" Style="{StaticResource StatName}" />
+                <Label Grid.Row="2" Grid.Column="1" x:Name="SharpnessLabel" Style="{StaticResource StatValue}" />
+                <Label Grid.Row="2" Grid.Column="2" Text="Średnie R / G / B" Style="{StaticResource StatName}" />
+                <Label Grid.Row="2" Grid.Column="3" Grid.ColumnSpan="3" x:Name="MeanRgbLabel" Style="{StaticResource StatValue}" />
+            </Grid>
+
+            <HorizontalStackLayout Grid.Row="6" Spacing="14">
+                <Label Text="Dominujące kolory (k-means)" Style="{StaticResource StatName}" />
+                <HorizontalStackLayout x:Name="DominantColorsLayout" Spacing="12" />
+            </HorizontalStackLayout>
+        </Grid>
+    </Grid>
+
+</ContentPage>

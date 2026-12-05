@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>ZTP_Lab2.Benchmarks.VectorWidthBenchmarks-20261121-142918</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Windows 11 (10.0.22631.6199/23H2/2023Update/SunValley3)
+11th Gen Intel Core i5-11400H 2.70GHz (Max: 2.69GHz), 1 CPU, 12 logical and 6 physical cores
+.NET SDK 10.0.401
+  [Host]  : .NET 10.0.12 (10.0.12, 10.0.1226.42308), X64 RyuJIT x86-64-v4
+  BezSIMD : .NET 10.0.12 (10.0.12, 10.0.1226.42308), X64 RyuJIT
+  SIMD128 : .NET 10.0.12 (10.0.12, 10.0.1226.42308), X64 RyuJIT x86-64-v4
+  SIMD256 : .NET 10.0.12 (10.0.12, 10.0.1226.42308), X64 RyuJIT x86-64-v4
+  SIMD512 : .NET 10.0.12 (10.0.12, 10.0.1226.42308), X64 RyuJIT x86-64-v4
+</code></pre>
+<pre><code></code></pre>
+
+<table>
+<thead><tr><th>Method         </th><th>Job</th><th>EnvironmentVariables   </th><th>Vector‹int›.Count</th><th>Categories</th><th>N</th><th>Mean</th><th>Error</th><th>StdDev</th><th>Median</th><th>Ratio    </th><th>RatioSD</th><th>Allocated</th><th>Alloc Ratio</th>
+</tr>
+</thead><tbody><tr><td>ScalarAddSaturate</td><td>BezSIMD</td><td>DOTNET_EnableHWIntrinsic=0</td><td>4 (emulacja)</td><td>AddSaturate</td><td>100000</td><td>451.222 &mu;s</td><td>8.9753 &mu;s</td><td>13.7062 &mu;s</td><td>447.752 &mu;s</td><td>baseline</td><td></td><td>-</td><td>NA</td>
+</tr><tr><td>VectorTAddSaturate</td><td>BezSIMD</td><td>DOTNET_EnableHWIntrinsic=0</td><td>4 (emulacja)</td><td>AddSaturate</td><td>100000</td><td>531.320 &mu;s</td><td>10.4256 &mu;s</td><td>12.8036 &mu;s</td><td>531.295 &mu;s</td><td>1.18x slower</td><td>0.04x</td><td>-</td><td>NA</td>
+</tr><tr><td>ScalarAddSaturate</td><td>SIMD128</td><td>DOTNET_MaxVectorTBitWidth=128</td><td>4</td><td>AddSaturate</td><td>100000</td><td>457.283 &mu;s</td><td>9.0729 &mu;s</td><td>22.4259 &mu;s</td><td>448.837 &mu;s</td><td>baseline</td><td></td><td>-</td><td>NA</td>
+</tr><tr><td>VectorTAddSaturate</td><td>SIMD128</td><td>DOTNET_MaxVectorTBitWidth=128</td><td>4</td><td>AddSaturate</td><td>100000</td><td>4.741 &mu;s</td><td>0.0431 &mu;s</td><td>0.0360 &mu;s</td><td>4.747 &mu;s</td><td>96.45x faster</td><td>4.75x</td><td>-</td><td>NA</td>
+</tr><tr><td>ScalarAddSaturate</td><td>SIMD256</td><td>DOTNET_MaxVectorTBitWidth=256</td><td>8</td><td>AddSaturate</td><td>100000</td><td>430.611 &mu;s</td><td>6.6382 &mu;s</td><td>6.2094 &mu;s</td><td>431.032 &mu;s</td><td>baseline</td><td></td><td>-</td><td>NA</td>
+</tr><tr><td>VectorTAddSaturate</td><td>SIMD256</td><td>DOTNET_MaxVectorTBitWidth=256</td><td>8</td><td>AddSaturate</td><td>100000</td><td>2.633 &mu;s</td><td>0.0517 &mu;s</td><td>0.0653 &mu;s</td><td>2.643 &mu;s</td><td>163.639x faster</td><td>4.62x</td><td>-</td><td>NA</td>
+</tr><tr><td>ScalarAddSaturate</td><td>SIMD512</td><td>DOTNET_MaxVectorTBitWidth=512</td><td>16</td><td>AddSaturate</td><td>100000</td><td>442.744 &mu;s</td><td>6.0381 &mu;s</td><td>5.6481 &mu;s</td><td>444.809 &mu;s</td><td>baseline</td><td></td><td>-</td><td>NA</td>
+</tr><tr><td>VectorTAddSaturate</td><td>SIMD512</td><td>DOTNET_MaxVectorTBitWidth=512</td><td>16</td><td>AddSaturate</td><td>100000</td><td>2.866 &mu;s</td><td>0.0324 &mu;s</td><td>0.0287 &mu;s</td><td>2.869 &mu;s</td><td>154.504x faster</td><td>2.43x</td><td>-</td><td>NA</td>
+</tr><tr><td>ScalarSum</td><td>BezSIMD</td><td>DOTNET_EnableHWIntrinsic=0</td><td>4 (emulacja)</td><td>Sum</td><td>100000</td><td>47.269 &mu;s</td><td>0.4993 &mu;s</td><td>0.4671 &mu;s</td><td>47.337 &mu;s</td><td>baseline</td><td></td><td>-</td><td>NA</td>
+</tr><tr><td>VectorTSum</td><td>BezSIMD</td><td>DOTNET_EnableHWIntrinsic=0</td><td>4 (emulacja)</td><td>Sum</td><td>100000</td><td>244.208 &mu;s</td><td>4.4901 &mu;s</td><td>4.2001 &mu;s</td><td>244.585 &mu;s</td><td>5.17x slower</td><td>0.10x</td><td>-</td><td>NA</td>
+</tr><tr><td>ScalarSum</td><td>SIMD128</td><td>DOTNET_MaxVectorTBitWidth=128</td><td>4</td><td>Sum</td><td>100000</td><td>38.342 &mu;s</td><td>1.4980 &mu;s</td><td>4.4169 &mu;s</td><td>37.526 &mu;s</td><td>baseline</td><td></td><td>-</td><td>NA</td>
+</tr><tr><td>VectorTSum</td><td>SIMD128</td><td>DOTNET_MaxVectorTBitWidth=128</td><td>4</td><td>Sum</td><td>100000</td><td>11.817 &mu;s</td><td>0.2330 &mu;s</td><td>0.5446 &mu;s</td><td>11.842 &mu;s</td><td>3.25x faster</td><td>0.40x</td><td>-</td><td>NA</td>
+</tr><tr><td>ScalarSum</td><td>SIMD256</td><td>DOTNET_MaxVectorTBitWidth=256</td><td>8</td><td>Sum</td><td>100000</td><td>34.066 &mu;s</td><td>0.6814 &mu;s</td><td>1.4667 &mu;s</td><td>33.564 &mu;s</td><td>baseline</td><td></td><td>-</td><td>NA</td>
+</tr><tr><td>VectorTSum</td><td>SIMD256</td><td>DOTNET_MaxVectorTBitWidth=256</td><td>8</td><td>Sum</td><td>100000</td><td>5.655 &mu;s</td><td>0.1125 &mu;s</td><td>0.2446 &mu;s</td><td>5.571 &mu;s</td><td>6.03x faster</td><td>0.36x</td><td>-</td><td>NA</td>
+</tr><tr><td>ScalarSum</td><td>SIMD512</td><td>DOTNET_MaxVectorTBitWidth=512</td><td>16</td><td>Sum</td><td>100000</td><td>34.565 &mu;s</td><td>0.6880 &mu;s</td><td>1.6747 &mu;s</td><td>34.378 &mu;s</td><td>baseline</td><td></td><td>-</td><td>NA</td>
+</tr><tr><td>VectorTSum</td><td>SIMD512</td><td>DOTNET_MaxVectorTBitWidth=512</td><td>16</td><td>Sum</td><td>100000</td><td>5.267 &mu;s</td><td>0.1052 &mu;s</td><td>0.2734 &mu;s</td><td>5.216 &mu;s</td><td>6.58x faster</td><td>0.46x</td><td>-</td><td>NA</td>
+</tr><tr><td>ScalarSumGreaterThan</td><td>BezSIMD</td><td>DOTNET_EnableHWIntrinsic=0</td><td>4 (emulacja)</td><td>SumGreaterThan</td><td>100000</td><td>64.776 &mu;s</td><td>1.2778 &mu;s</td><td>3.3885 &mu;s</td><td>64.051 &mu;s</td><td>baseline</td><td></td><td>-</td><td>NA</td>
+</tr><tr><td>VectorTSumGreaterThan</td><td>BezSIMD</td><td>DOTNET_EnableHWIntrinsic=0</td><td>4 (emulacja)</td><td>SumGreaterThan</td><td>100000</td><td>510.061 &mu;s</td><td>10.1898 &mu;s</td><td>28.5734 &mu;s</td><td>501.127 &mu;s</td><td>7.89x slower</td><td>0.59x</td><td>-</td><td>NA</td>
+</tr><tr><td>ScalarSumGreaterThan</td><td>SIMD128</td><td>DOTNET_MaxVectorTBitWidth=128</td><td>4</td><td>SumGreaterThan</td><td>100000</td><td>64.278 &mu;s</td><td>1.2766 &mu;s</td><td>3.2262 &mu;s</td><td>63.207 &mu;s</td><td>baseline</td><td></td><td>-</td><td>NA</td>
+</tr><tr><td>VectorTSumGreaterThan</td><td>SIMD128</td><td>DOTNET_MaxVectorTBitWidth=128</td><td>4</td><td>SumGreaterThan</td><td>100000</td><td>15.471 &mu;s</td><td>0.3082 &mu;s</td><td>0.4008 &mu;s</td><td>15.298 &mu;s</td><td>4.16x faster</td><td>0.23x</td><td>-</td><td>NA</td>
+</tr><tr><td>ScalarSumGreaterThan</td><td>SIMD256</td><td>DOTNET_MaxVectorTBitWidth=256</td><td>8</td><td>SumGreaterThan</td><td>100000</td><td>61.261 &mu;s</td><td>0.3404 &mu;s</td><td>0.3184 &mu;s</td><td>61.165 &mu;s</td><td>baseline</td><td></td><td>-</td><td>NA</td>
+</tr><tr><td>VectorTSumGreaterThan</td><td>SIMD256</td><td>DOTNET_MaxVectorTBitWidth=256</td><td>8</td><td>SumGreaterThan</td><td>100000</td><td>9.991 &mu;s</td><td>0.0750 &mu;s</td><td>0.0585 &mu;s</td><td>9.985 &mu;s</td><td>6.13x faster</td><td>0.05x</td><td>-</td><td>NA</td>
+</tr><tr><td>ScalarSumGreaterThan</td><td>SIMD512</td><td>DOTNET_MaxVectorTBitWidth=512</td><td>16</td><td>SumGreaterThan</td><td>100000</td><td>61.548 &mu;s</td><td>0.6200 &mu;s</td><td>0.5496 &mu;s</td><td>61.397 &mu;s</td><td>baseline</td><td></td><td>-</td><td>NA</td>
+</tr><tr><td>VectorTSumGreaterThan</td><td>SIMD512</td><td>DOTNET_MaxVectorTBitWidth=512</td><td>16</td><td>SumGreaterThan</td><td>100000</td><td>5.021 &mu;s</td><td>0.0356 &mu;s</td><td>0.0333 &mu;s</td><td>5.007 &mu;s</td><td>12.26x faster</td><td>0.13x</td><td>-</td><td>NA</td>
+</tr></tbody></table>
+</body>
+</html>
